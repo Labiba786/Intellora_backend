@@ -1,0 +1,424 @@
+{
+	"info": {
+		"_postman_id": "31879eac-5095-41ec-af76-4bc87dd6792c",
+		"name": "Intellora API",
+		"description": "Backend APIs for Intellora project including authentication, users, transactions, etc.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28280539"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"John Doe\",\r\n  \"email\": \"john@example.com\",\r\n  \"password\": \"SecurePass123\",\r\n  \"role\": \"user\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/auth/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"john@example.com\",\r\n  \"password\": \"SecurePass123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Devices",
+			"item": [
+				{
+					"name": "Register New Device",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NTE3NzE0LCJleHAiOjE3NTU2MDQxMTR9.ZxmNkRmZldD-SBB6decS0KhEGXcwjqwY0mBorWsEAOM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Bedroom Fan\",\r\n  \"type\": \"fan\",\r\n  \"status\": \"active\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Devices",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NTE3NzE0LCJleHAiOjE3NTU2MDQxMTR9.ZxmNkRmZldD-SBB6decS0KhEGXcwjqwY0mBorWsEAOM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Living Room Light\",\r\n  \"type\": \"light\",\r\n  \"status\": \"active\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices?status=active",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "active"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Device Details",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NTE3NzE0LCJleHAiOjE3NTU2MDQxMTR9.ZxmNkRmZldD-SBB6decS0KhEGXcwjqwY0mBorWsEAOM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\":\"active\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices/68a37573add289569d6e72bf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices",
+								"68a37573add289569d6e72bf"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Device",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NTE3NzE0LCJleHAiOjE3NTU2MDQxMTR9.ZxmNkRmZldD-SBB6decS0KhEGXcwjqwY0mBorWsEAOM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Living Room Light\",\r\n  \"type\": \"light\",\r\n  \"status\": \"active\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices/68a3825e31f99f7aba10a500",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices",
+								"68a3825e31f99f7aba10a500"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update last_active_at (Heartbeat)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NTE3NzE0LCJleHAiOjE3NTU2MDQxMTR9.ZxmNkRmZldD-SBB6decS0KhEGXcwjqwY0mBorWsEAOM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\":\"active\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices/68a37573add289569d6e72bf/heartbeat",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices",
+								"68a37573add289569d6e72bf",
+								"heartbeat"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Data & Analysis",
+			"item": [
+				{
+					"name": "Create Log Entry",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NjE3OTkwLCJleHAiOjE3NTU3MDQzOTB9.5aGtVG2Yf9lQbyRpLIK1ZbCFnW6ylwk7fP67OA2Wf-g",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"event\": \"units_consumed\",\r\n  \"value\": 2.5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices/68a37573add289569d6e72bf/logs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices",
+								"68a37573add289569d6e72bf",
+								"logs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch Last 10 logs",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NjE3OTkwLCJleHAiOjE3NTU3MDQzOTB9.5aGtVG2Yf9lQbyRpLIK1ZbCFnW6ylwk7fP67OA2Wf-g",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer<your_token>",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices/68a37573add289569d6e72bf/logs?limit=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices",
+								"68a37573add289569d6e72bf",
+								"logs"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aggregated Usage",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTMxMGIxNjlkZTAyZGIxMzk5ZDQxMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1NjE3OTkwLCJleHAiOjE3NTU3MDQzOTB9.5aGtVG2Yf9lQbyRpLIK1ZbCFnW6ylwk7fP67OA2Wf-g",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:5000/devices/68a4a052c411bb43bfcb9188/usage?range=24h",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"devices",
+								"68a4a052c411bb43bfcb9188",
+								"usage"
+							],
+							"query": [
+								{
+									"key": "range",
+									"value": "24h"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
