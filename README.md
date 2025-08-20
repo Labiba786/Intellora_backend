@@ -114,17 +114,24 @@ npm test
 ## 📂 Folder Structure
 
 ```bash
-src/
- ├── config/          # DB + environment configs
- ├── controllers/     # Route handlers
- ├── models/          # Mongoose/Postgres models
- ├── routes/          # API routes
- ├── middleware/      # Auth, validation, device ownership
- ├── validators/      # Joi/Zod validation schemas
- ├── services/        # Business logic
- ├── jobs/            # Background jobs (e.g. auto-deactivate devices)
- ├── tests/           # Jest unit/integration tests
- └── app.js           # Express app entry
+Intellora_backend/
+├── .env                  # Environment variables
+├── .dockerignore         # Docker exclusions
+├── Dockerfile            # Docker build instructions
+├── jest.config.js        # Jest configuration
+├── package.json
+├── package-lock.json
+├── src/
+│   ├── app.js            # Express app setup
+│   ├── config/           # DB + environment configs
+│   ├── controllers/      # Route handlers
+│   ├── models/           # Mongoose/Postgres models
+│   ├── routes/           # API routes
+│   ├── middleware/       # Auth, validation, device ownership
+│   ├── validators/       # Joi/Zod validation schemas
+│   ├── services/         # Business logic
+│   ├── jobs/             # Background jobs (e.g. auto-deactivate devices)
+│   └── tests/            # Jest unit/integration tests
  ```
 
 ---
